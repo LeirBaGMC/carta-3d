@@ -1,0 +1,22 @@
+{
+  "name": "carta-3d",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/dancing-script": "^5.3.1",
+    "@react-three/fiber": "^9.8.2",
+    "motion": "^15.0.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0"
+  }
+}
