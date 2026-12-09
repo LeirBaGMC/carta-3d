@@ -229,12 +229,9 @@ body {
 }
 
 .scene__dedication {
-  position: absolute;
-  right: 1rem;
-  bottom: clamp(.8rem, 3dvh, 1.8rem);
-  left: 1rem;
-  width: min(calc(100% - 2rem), 32rem);
-  margin: 0 auto;
+  box-sizing: border-box;
+  width: min(calc(100vw - 2rem), 37rem);
+  margin: .8rem auto 0;
   padding: .55rem .85rem .35rem;
   border-top: 1px solid #d4ad765e;
   color: #fae2bd;
