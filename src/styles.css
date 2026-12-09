@@ -245,7 +245,7 @@ body {
 }
 
 .scene__dedication blockquote {
-  font: 520 clamp(1.04rem, 4.8vw, 1.32rem)/1.23 "Dancing Script Variable", cursive;
+  font: italic 400 clamp(1.125rem, 4.9vw, 1.4rem)/1.36 Georgia, "Times New Roman", serif;
   text-wrap: pretty;
 }
 
