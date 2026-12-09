@@ -1,7 +1,7 @@
 import { Fragment, lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { motion, useMotionValueEvent, useReducedMotion, useSpring, useTransform } from 'motion/react'
-import { playOpeningSounds } from './sounds.js'
+import { playLetterSound, prepareLetterAudio } from './sounds.js'
 import BackgroundMusic from './BackgroundMusic.jsx'
 import satinBow from './satin-bow.webp'
 import waxSeal from './wax-seal.webp'
@@ -249,18 +249,20 @@ function App() {
   function untie(event) {
     if (busy || stage !== 'closed' || (event.detail && pan.current.moved)) return
     transferFocus.current = event.detail === 0
+    prepareLetterAudio(audio).catch(() => {})
     actFromFront(() => {
       setStage(reduceMotion ? 'untied' : 'untying')
-      playOpeningSounds(audio, 'ribbon').catch(() => {})
+      playLetterSound(audio, 'ribbon', reduceMotion).catch(() => {})
     })
   }
 
   function breakSeal(event) {
     if (busy || stage !== 'untied' || (event.detail && pan.current.moved)) return
     transferFocus.current = event.detail === 0
+    prepareLetterAudio(audio).catch(() => {})
     actFromFront(() => {
       setStage(reduceMotion ? 'open' : 'opening')
-      playOpeningSounds(audio, 'wax').catch(() => {})
+      playLetterSound(audio, 'wax', reduceMotion).catch(() => {})
     })
   }
 
@@ -282,6 +284,7 @@ function App() {
     transferFocus.current = false
     faceForward()
     setStage(reduceMotion ? 'closed' : 'closing')
+    playLetterSound(audio, 'close', reduceMotion).catch(() => {})
     stageRef.current?.focus({ preventScroll: true })
   }
 
